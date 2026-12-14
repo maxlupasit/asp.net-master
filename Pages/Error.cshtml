@@ -1,0 +1,23 @@
+@page
+@model ErrorModel
+
+@{
+    ViewData["Title"] = "Ошибка";
+}
+
+<div class="content-page error-page">
+    <section class="resume-empty">
+        <p class="section-eyebrow">NICEWORK</p>
+        <h1>Не удалось обработать запрос</h1>
+        <p>Произошла ошибка. Попробуйте вернуться на главную страницу.</p>
+
+        @if (Model.ShowRequestId)
+        {
+            <p class="error-request-id">
+                Код обращения: <code>@Model.RequestId</code>
+            </p>
+        }
+
+        <a class="home-button" asp-page="/Index">На главную</a>
+    </section>
+</div>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"] — NiceWork</title>
+
+    <meta name="theme-color" content="#0F3D3E" />
+    <meta name="description" content="NiceWork — платформа для поиска работы, стажировок и профессионального развития студентов." />
+
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+
+    <link href="https://googleapis.com"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+
+    <div class="announcement-strip">
+        <div class="announcement-inner">
+            <span class="announcement-badge">НОВАЯ ПЛАТФОРМА</span>
+            <span class="announcement-primary">Твоя карьера начинается здесь</span>
+            <span class="announcement-divider" aria-hidden="true">•</span>
+            <span class="announcement-secondary">Возможности для нового поколения</span>
+        </div>
+    </div>
+
+    <header class="site-header">
+        <div class="header-container">
+
+            <div class="header-actions header-actions-left">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="header-action-primary" asp-page="/CreateResume">
+                        <span>+</span> Создать резюме
+                    </a>
+                    <a class="header-action-secondary" asp-page="/Account/Logout">
+                        Выйти
+                    </a>
+                }
+                else
+                {
+                    <a class="header-action-primary" asp-page="/Account/Register">
+                        Начать работу <span>→</span>
+                    </a>
+                    <a class="header-action-secondary" asp-page="/Account/Login">
+                        Войти
+                    </a>
+                }
+            </div>
+
+            <nav class="site-nav" aria-label="Основная навигация">
+                <a asp-page="/Index">Главная</a>
+                <a asp-page="/Resumes">Каталог резюме</a>
+                <a asp-page="/About">О проекте</a>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a asp-page="/MyResumes">Мои резюме</a>
+                    <a asp-page="/Profile">Мой профиль</a>
+                }
+            </nav>
+
+            <a class="site-logo" asp-page="/Index" aria-label="NiceWork — главная">
+                <span class="logo-text">
+                    Nice<span>Work</span>
+                </span>
+                <span class="logo-symbol">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </span>
+            </a>
+
+        </div>
+    </header>
+
+    <main role="main" class="site-main">
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <a class="footer-logo" asp-page="/Index">
+                        <span class="logo-symbol">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                        <span class="logo-text">
+                            Nice<span>Work</span>
+                        </span>
+                    </a>
+                    <p>
+                        Помогаем студентам находить возможности,
+                        раскрывать потенциал и начинать карьеру.
+                    </p>
+                </div>
+
+                <div class="footer-navigation">
+                    <span class="footer-heading">Навигация</span>
+                    <a asp-page="/Index">Главная</a>
+                    <a asp-page="/Resumes">Каталог резюме</a>
+                    <a asp-page="/About">О проекте</a>
+                </div>
+
+                <div class="footer-navigation">
+                    <span class="footer-heading">Возможности</span>
+                    <a asp-page="/CreateResume">Создать резюме</a>
+
+                    @if (User.Identity?.IsAuthenticated == true)
+                    {
+                        <a asp-page="/MyResumes">Мои резюме</a>
+                        <a asp-page="/Profile">Мой профиль</a>
+                    }
+                    else
+                    {
+                        <a asp-page="/Account/Login">Войти</a>
+                        <a asp-page="/Account/Register">Регистрация</a>
+                    }
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© @DateTime.Now.Year NiceWork. Все права защищены.</span>
+                <span class="footer-tagline">
+                    BUILD YOUR FUTURE
+                    <span>◆</span>
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+
+</body>
+</html>

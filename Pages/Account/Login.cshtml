@@ -1,0 +1,28 @@
+@page
+@model aspnetWebApp.Pages.Account.LoginModel
+
+<div class="auth-container">
+    <p class="section-eyebrow">NICEWORK</p>
+    <h1>Вход в аккаунт</h1>
+    <p class="auth-description">Войдите, чтобы управлять своими резюме.</p>
+    <form method="post" class="auth-form">
+        <div>
+            <label asp-for="Input.Email">Email</label>
+            <input asp-for="Input.Email" type="email">
+            <span asp-validation-for="Input.Email"></span>
+        </div>
+        <div>
+            <label asp-for="Input.Password">Пароль</label>
+            <input asp-for="Input.Password" type="password">
+            <span asp-validation-for="Input.Password"></span>
+        </div>
+        <button type="submit">Войти</button>
+    </form>
+
+    <div asp-validation-summary="All"></div>
+    <p class="auth-switch">Ещё нет аккаунта? <a asp-page="/Account/Register">Зарегистрироваться</a></p>
+</div>
+
+@* login: checklogin@gmail.com
+    password: admin111
+ *@

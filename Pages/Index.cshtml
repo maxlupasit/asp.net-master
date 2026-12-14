@@ -1,0 +1,95 @@
+@page
+@model IndexModel
+
+@{
+    ViewData["Title"] = "Главная";
+}
+
+<div class="home-page">
+    <section class="home-hero">
+        <div class="home-hero-decoration" aria-hidden="true">
+            <div class="hero-decoration-card">
+                <div class="hero-card-top">
+                    <span class="hero-decoration-mark">NW</span>
+                    <span class="hero-decoration-tag">Резюме студента</span>
+                </div>
+                <span class="hero-decoration-line hero-decoration-line-long"></span>
+                <span class="hero-decoration-line"></span>
+                <span class="hero-decoration-line hero-decoration-line-short"></span>
+                <div class="hero-card-chips">
+                    <span>Стажировка</span>
+                    <span>Junior</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="home-hero-content">
+            <p class="home-label">КАРЬЕРНЫЙ СТАРТ • NICEWORK</p>
+            <h1>
+                Возможности для студентов.
+                <span>Первый шаг к карьере.</span>
+            </h1>
+            <p class="home-description">
+                Создавай резюме, рассказывай о своих навыках и знакомься
+                с анкетами других студентов.
+            </p>
+            <div class="home-actions">
+                <a class="home-button" asp-page="/CreateResume">Создать резюме ↗</a>
+                <a class="home-button home-button-secondary" asp-page="/Resumes">Открыть каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-intro">
+        <div>
+            <p class="section-eyebrow">О ПЛАТФОРМЕ</p>
+            <h2>Всё необходимое для первого профессионального шага</h2>
+        </div>
+        <p>
+            NiceWork помогает студентам представить свои знания и навыки
+            в удобном формате. Заполни анкету и управляй своими резюме
+            в личном кабинете.
+        </p>
+    </section>
+
+    <section class="home-features" aria-label="Возможности платформы">
+        <article class="home-feature">
+            <div class="feature-top">
+                <div class="feature-icon">↗</div>
+                <span class="feature-number">01</span>
+            </div>
+            <h2>Создай резюме</h2>
+            <p>Укажи специальность, курс, навыки и желаемые условия работы.</p>
+            <a asp-page="/CreateResume" class="feature-link">Заполнить анкету <span>→</span></a>
+        </article>
+
+        <article class="home-feature">
+            <div class="feature-top">
+                <div class="feature-icon feature-icon-plum">⌕</div>
+                <span class="feature-number">02</span>
+            </div>
+            <h2>Изучи каталог</h2>
+            <p>Просматривай анкеты студентов и находи интересные направления.</p>
+            <a asp-page="/Resumes" class="feature-link">Перейти в каталог <span>→</span></a>
+        </article>
+
+        <article class="home-feature">
+            <div class="feature-top">
+                <div class="feature-icon feature-icon-mauve">◎</div>
+                <span class="feature-number">03</span>
+            </div>
+            <h2>Управляй профилем</h2>
+            <p>Обновляй личную информацию и редактируй свои резюме.</p>
+            <a asp-page="/Profile" class="feature-link">Мой профиль <span>→</span></a>
+        </article>
+    </section>
+
+    <section class="home-bottom">
+        <div>
+            <p class="section-eyebrow">БЫСТРЫЙ СТАРТ</p>
+            <h2>Начни с заполнения своей анкеты</h2>
+            <p>Добавь информацию о себе и своих профессиональных навыках.</p>
+        </div>
+        <a class="home-button" asp-page="/CreateResume">Создать резюме <span>↗</span></a>
+    </section>
+</div>
